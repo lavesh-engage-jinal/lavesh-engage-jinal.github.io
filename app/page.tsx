@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArtDefs, Bouquet, Corner, Mandala, Rings } from "./components/Art";
+import { ArtDefs, Bouquet, Corner, Rings } from "./components/Art";
 import Countdown from "./components/Countdown";
 import CopyHashtag from "./components/CopyHashtag";
 import Reveal from "./components/Reveal";
@@ -35,12 +35,6 @@ const HEARTS = [
   { l: "30%", d: "12s", dl: "-3s", s: 12 }, { l: "46%", d: "15s", dl: "-9s", s: 9 },
   { l: "62%", d: "13s", dl: "-2s", s: 13 }, { l: "74%", d: "11s", dl: "-7s", s: 10 },
   { l: "86%", d: "14s", dl: "-4s", s: 15 }, { l: "94%", d: "12s", dl: "-10s", s: 9 },
-];
-
-const STEPS = [
-  { n: "Capture", t: "Click your favourite moments from the celebration.", icon: <><rect x="3" y="7" width="18" height="13" rx="3" /><path d="M8 7l1.6-3h4.8L16 7" /><circle cx="12" cy="13.5" r="3.6" /></> },
-  { n: "Tag", t: `Add ${event.hashtag} to your photos, stories and wishes.`, icon: <><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" /></> },
-  { n: "Share", t: "Post them so we can relive the day through your eyes.", icon: <><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></> },
 ];
 
 export default function Home() {
@@ -81,7 +75,7 @@ export default function Home() {
 
         <div className="hero-c">
           <div className="seal">
-            <Mandala className="seal-mandala" />
+            <i className="seal-glow" aria-hidden="true" />
             <svg className="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
               <circle cx="100" cy="100" r="92" pathLength={1} className="draw" />
               <circle cx="100" cy="100" r="82" pathLength={1} className="draw d2" />
@@ -214,17 +208,6 @@ export default function Home() {
             <CopyHashtag />
           </Reveal>
 
-          <div className="steps">
-            {STEPS.map((s, i) => (
-              <Reveal key={s.n} className="step" delay={i * 140}>
-                <span className="step-icon">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">{s.icon}</svg>
-                </span>
-                <h3>{s.n}</h3>
-                <p>{s.t}</p>
-              </Reveal>
-            ))}
-          </div>
         </section>
 
         {/* ───────── Card download ───────── */}
