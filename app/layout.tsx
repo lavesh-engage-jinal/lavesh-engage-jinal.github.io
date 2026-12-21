@@ -12,6 +12,7 @@ const serif = Cormorant_Garamond({
 const caps = Cinzel({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-caps" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Lavesh & Jinal · Engagement",
   description:
     "Together with our families, we invite you to the engagement of Lavesh and Jinal on Monday, 18 January 2027, 11 AM – 3 PM at Tirupati Banquet Hall, Bhayandar West. #JINGOTHISLAV",

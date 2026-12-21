@@ -5,6 +5,8 @@ import Film from "./Film";
 import Countdown from "./Countdown";
 import { calendarUrl, event, mapsUrl } from "../event";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Invitation() {
   const [replayKey, setReplayKey] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -48,7 +50,7 @@ export default function Invitation() {
           <a href={calendarUrl} target="_blank" rel="noopener noreferrer">Add to calendar</a>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer">Directions</a>
           <button type="button" onClick={copy}>{copied ? "Copied" : `Copy ${event.hashtag}`}</button>
-          <a href="/lavesh-jinal-invite.jpg" download="Lavesh-Jinal-Engagement-Invite.jpg">Download the card</a>
+          <a href={`${base}/lavesh-jinal-invite.jpg`} download="Lavesh-Jinal-Engagement-Invite.jpg">Download the card</a>
         </div>
         <p className="hint">Tap the card to skip ahead.</p>
       </aside>

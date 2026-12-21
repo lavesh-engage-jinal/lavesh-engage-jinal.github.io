@@ -24,4 +24,5 @@ All event details live in `app/event.ts`. The animated card is in `app/component
 
 ## Deploy
 
-Import this repository on [Vercel](https://vercel.com/new) and deploy with the default Next.js settings.
+Every push to `main` builds a static export and publishes it to GitHub Pages
+(`.github/workflows/deploy-pages.yml`), at https://lavesh-jinal.github.io/engagement-invite/
