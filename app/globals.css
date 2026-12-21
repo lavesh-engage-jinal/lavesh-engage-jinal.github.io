@@ -133,7 +133,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .letters { display: inline-flex; }
 .letters span {
-  display: inline-block; padding: 0 .04em .12em; margin: 0 -.04em -.12em;
+  display: inline-block; padding: .14em .22em .24em; margin: -.14em -.22em -.24em;
   background: var(--foil); background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 6px #0006);
