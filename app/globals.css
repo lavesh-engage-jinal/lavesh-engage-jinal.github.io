@@ -97,8 +97,8 @@ img { max-width: 100%; height: auto; display: block; }
   -webkit-mask: radial-gradient(circle at 10px 14px, transparent 6px, #000 6.5px) 0 0 / 20px 14px repeat-x;
           mask: radial-gradient(circle at 10px 14px, transparent 6px, #000 6.5px) 0 0 / 20px 14px repeat-x;
 }
-.bells-row { display: flex; justify-content: space-around; padding: 0 3%; }
-.bell { display: grid; justify-items: center; transform-origin: 50% 0; animation: ring 3.6s ease-in-out infinite alternate, drop 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+.bells-row { display: flex; align-items: flex-start; justify-content: space-around; padding: 0 3%; }
+.bell { display: grid; justify-items: center; align-content: start; transform-origin: 50% 0; animation: ring 3.6s ease-in-out infinite alternate, drop 1.6s cubic-bezier(.2, .8, .2, 1) both; }
 .bell i { width: 1.5px; height: var(--len); background: linear-gradient(var(--g3), var(--g2)); }
 .bell svg { width: 22px; height: 33px; margin-top: -2px; filter: drop-shadow(0 4px 8px #0008); }
 @keyframes ring { from { rotate: -5deg; } to { rotate: 5deg; } }
