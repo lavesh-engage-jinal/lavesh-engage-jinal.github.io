@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lavesh & Jinal · Engagement invitation
 
-## Getting Started
+An animated engagement invitation built with Next.js.
 
-First, run the development server:
+- A 9:16 invitation "film": gold rings drop in, the names write in gold script, then the date, time and venue play scene by scene before it settles on the full card. Tap the card to skip ahead.
+- Falling rose petals, a live countdown, and buttons for Google Calendar, Google Maps directions, copying the hashtag and downloading the printable card (`public/lavesh-jinal-invite.jpg`).
+
+**Monday, 18 January 2027 · 11 AM – 3 PM**
+Tirupati Banquet Hall, Tirupati Heights, Shri Maheshwari Bhawan Rd, near Fire Brigade, Bhayandar West, Mira Bhayandar, Maharashtra 401101
+#JINGOTHISLAV
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit the details
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All event details live in `app/event.ts`. The animated card is in `app/components/Film.tsx` and the styles in `app/globals.css`.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Import this repository on [Vercel](https://vercel.com/new) and deploy with the default Next.js settings.
