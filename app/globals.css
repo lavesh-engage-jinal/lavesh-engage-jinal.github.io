@@ -98,9 +98,10 @@ img { max-width: 100%; height: auto; display: block; }
           mask: radial-gradient(circle at 10px 14px, transparent 6px, #000 6.5px) 0 0 / 20px 14px repeat-x;
 }
 .bells-row { display: flex; align-items: flex-start; justify-content: space-around; padding: 0 3%; }
-.bell { display: grid; justify-items: center; align-content: start; transform-origin: 50% 0; animation: ring 3.6s ease-in-out infinite alternate, drop 1.6s cubic-bezier(.2, .8, .2, 1) both; }
-.bell i { width: 1.5px; height: var(--len); background: linear-gradient(var(--g3), var(--g2)); }
-.bell svg { width: 22px; height: 33px; margin-top: -2px; filter: drop-shadow(0 4px 8px #0008); }
+/* Cord and bell are placed absolutely from the cord length, so no browser can stretch them apart. */
+.bell { position: relative; flex: none; display: block; width: 22px; height: calc(var(--len) + 31px); transform-origin: 50% 0; animation: ring 3.6s ease-in-out infinite alternate, drop 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+.bell i { position: absolute; top: 0; left: 50%; width: 1.5px; height: var(--len); margin-left: -.75px; background: linear-gradient(var(--g3), var(--g2)); }
+.bell svg { position: absolute; left: 0; top: calc(var(--len) - 2px); width: 22px; height: 33px; filter: drop-shadow(0 4px 8px #0008); }
 @keyframes ring { from { rotate: -5deg; } to { rotate: 5deg; } }
 @keyframes drop { from { translate: 0 -120px; } }
 @media (max-width: 640px) { .bell:nth-child(2n) { display: none; } }
