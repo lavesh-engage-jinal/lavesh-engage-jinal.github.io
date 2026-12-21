@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { event } from "../event";
 
-export default function CopyHashtag() {
+export default function CopyHashtag({ className = "btn btn-gold" }: { className?: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -17,7 +17,7 @@ export default function CopyHashtag() {
   };
 
   return (
-    <button type="button" className="btn btn-dark" onClick={copy}>
+    <button type="button" className={className} onClick={copy}>
       {copied ? "Copied" : "Copy hashtag"}
     </button>
   );

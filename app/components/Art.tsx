@@ -121,6 +121,35 @@ export function ArtDefs() {
             ))}
           </g>
         </symbol>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#9c7631" />
+          <stop offset=".5" stopColor="#f6dd9f" />
+          <stop offset="1" stopColor="#9c7631" />
+        </linearGradient>
+        <symbol id="lantern" viewBox="-50 0 100 230">
+          <path d="M-12 0 H12 L18 18 H-18Z" fill="url(#g)" />
+          <path d="M-28 18 H28 C28 36 18 44 0 46 C-18 44 -28 36 -28 18Z" fill="url(#g)" />
+          <path d="M-32 46 H32 L38 170 H-38Z" fill="url(#g)" />
+          <path d="M-22 56 H22 L27 160 H-27Z" fill="#fff3c4" />
+          <path d="M-22 56 H22 L27 160 H-27Z" fill="url(#lglow)" />
+          <path d="M-7 56 V160 M7 56 V160 M-25 108 H25" stroke="#c8963c" strokeWidth="2" />
+          <path d="M-42 170 H42 L32 190 H-32Z" fill="url(#g)" />
+          <path d="M-18 190 H18 L0 218Z" fill="url(#g)" />
+          <circle cy="225" r="5" fill="url(#g)" />
+        </symbol>
+        <radialGradient id="lglow" cx=".5" cy=".5" r=".6">
+          <stop offset="0" stopColor="#fff9de" />
+          <stop offset="1" stopColor="#ffcf6b" stopOpacity=".6" />
+        </radialGradient>
+        <symbol id="corner" viewBox="0 0 120 120">
+          <g fill="none" stroke="url(#g)" strokeWidth="1.6">
+            <path d="M4 116 V44 C4 22 22 4 44 4 H116" />
+            <path d="M14 116 V50 C14 30 30 14 50 14 H116" strokeWidth=".8" />
+            <path d="M44 4 C44 28 28 44 4 44" />
+            <circle cx="44" cy="44" r="5" fill="url(#g)" />
+            <path d="M56 44 C72 44 80 34 80 22 M44 56 C44 72 34 80 22 80" strokeWidth="1" />
+          </g>
+        </symbol>
       </defs>
     </svg>
   );
@@ -146,6 +175,14 @@ export function Mandala({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="-100 -100 200 200" aria-hidden="true">
       <use href="#mandala" />
+    </svg>
+  );
+}
+
+export function Corner({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" aria-hidden="true">
+      <use href="#corner" />
     </svg>
   );
 }

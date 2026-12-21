@@ -2,7 +2,7 @@
 
 An animated engagement invitation built with Next.js.
 
-- A full-screen maroon and gold hero with the couple's names in an arch, a slowly turning mandala and drifting petals.
+- A midnight and gold hero: a starry sky with shooting stars, lanterns swinging from a gold garland, a monogram ring that draws itself and the names revealed letter by letter.
 - Sections for the invitation, a live countdown, when and where (with Google Calendar, directions and an embedded map), the hashtag, and the printable card (`public/lavesh-jinal-invite.jpg`) to download.
 
 **Monday, 18 January 2027 · 11 AM – 3 PM**
