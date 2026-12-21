@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { event } from "../event";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const LABELS = ["Days", "Hours", "Minutes", "Seconds"];
 
 function parts(now: number) {
   let ms = Math.max(0, event.startUtc - now);
@@ -12,8 +13,6 @@ function parts(now: number) {
   const m = Math.floor(ms / 6e4); ms -= m * 6e4;
   return [String(d), pad(h), pad(m), pad(Math.floor(ms / 1000))];
 }
-
-const LABELS = ["days", "hours", "mins", "secs"];
 
 export default function Countdown() {
   const [now, setNow] = useState<number | null>(null);
@@ -28,14 +27,14 @@ export default function Countdown() {
     };
   }, []);
 
-  const values = now === null ? ["–", "–", "–", "–"] : parts(now);
+  const values = now === null ? ["—", "—", "—", "—"] : parts(now);
 
   return (
-    <div className="count">
+    <div className="cd">
       {values.map((v, i) => (
-        <div key={LABELS[i]}>
-          <b suppressHydrationWarning>{v}</b>
-          <small>{LABELS[i]}</small>
+        <div key={LABELS[i]} className="cd-cell">
+          <span className="cd-num" suppressHydrationWarning>{v}</span>
+          <span className="cd-lab">{LABELS[i]}</span>
         </div>
       ))}
     </div>

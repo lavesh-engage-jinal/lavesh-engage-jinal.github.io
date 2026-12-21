@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Great_Vibes } from "next/font/google";
+import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
 import "./globals.css";
 
-const script = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-script" });
-const serif = Cormorant_Garamond({
-  weight: ["400", "500", "600", "700"],
+const display = Cormorant_Garamond({
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
 });
-const caps = Cinzel({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-caps" });
+const script = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-script" });
+const sans = Jost({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -19,12 +19,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3d0b19",
+  themeColor: "#3a0b1b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${script.variable} ${serif.variable} ${caps.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${script.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Lets scroll reveals hide content only when JavaScript is running. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -101,6 +101,26 @@ export function ArtDefs() {
             <path d="M65 19 H81 M73 27 L69 19 L73 13 L77 19Z" fill="none" stroke="#cdb98e" strokeWidth=".7" />
           </g>
         </symbol>
+        <g id="mpt">
+          <path d="M0 -34 C10 -46 10 -54 0 -60 C-10 -54 -10 -46 0 -34Z" />
+          <path d="M0 -60 C14 -72 14 -84 0 -90 C-14 -84 -14 -72 0 -60Z" />
+          <circle cy="-95" r="1.6" />
+        </g>
+        <symbol id="mandala" viewBox="-100 -100 200 200">
+          <g fill="none" stroke="currentColor" strokeWidth=".5">
+            <circle r="98" />
+            <circle r="91" />
+            <circle r="62" />
+            <circle r="34" />
+            <circle r="16" />
+            {Array.from({ length: 16 }, (_, i) => (
+              <use key={i} href="#mpt" transform={`rotate(${i * 22.5})`} />
+            ))}
+            {Array.from({ length: 16 }, (_, i) => (
+              <use key={`b${i}`} href="#mpt" transform={`rotate(${i * 22.5 + 11.25}) scale(.55)`} />
+            ))}
+          </g>
+        </symbol>
       </defs>
     </svg>
   );
@@ -118,6 +138,14 @@ export function Bouquet({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 300 300" aria-hidden="true">
       <use href="#bouquet" />
+    </svg>
+  );
+}
+
+export function Mandala({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="-100 -100 200 200" aria-hidden="true">
+      <use href="#mandala" />
     </svg>
   );
 }
