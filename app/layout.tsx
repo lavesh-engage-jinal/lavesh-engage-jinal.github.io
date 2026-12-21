@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Great_Vibes, Jost, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -9,6 +9,8 @@ const display = Cormorant_Garamond({
   variable: "--font-display",
 });
 const script = Great_Vibes({ weight: "400", subsets: ["latin"], variable: "--font-script" });
+const caps = Cinzel({ weight: ["500", "600"], subsets: ["latin"], variable: "--font-caps" });
+const deva = Tiro_Devanagari_Hindi({ weight: "400", subsets: ["devanagari", "latin"], variable: "--font-deva" });
 const sans = Jost({ weight: ["300", "400", "500"], subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
@@ -19,14 +21,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1230",
+  themeColor: "#4a0715",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${script.variable} ${sans.variable}`}
+      className={`${display.variable} ${script.variable} ${sans.variable} ${deva.variable} ${caps.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -1,153 +1,125 @@
-/* Shared SVG artwork: roses, bouquets and the gold rings. Rendered once, referenced with <use>. */
+/* Gold-foil line art for the royal maroon & gold theme: jharokha arch, Mangal Kalash, elephants,
+   lotus, temple bells and corner ornaments. Rendered once, referenced with <use>. */
+
+/** A pointed (ogee) arch whose edge is made of small cusps, like a Rajasthani jharokha. */
+function cuspedArch(w: number, h: number, inset: number, spring: number, cusps = 7) {
+  const L = inset, apexX = w / 2, apexY = inset + 6, sy = spring;
+  const bez = (t: number, p0: number[], p1: number[], p2: number[], p3: number[]) => {
+    const u = 1 - t;
+    return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]);
+  };
+  const left = Array.from({ length: cusps + 1 }, (_, i) =>
+    bez(i / cusps, [L, sy], [L, sy - (sy - apexY) * 0.62], [apexX - (apexX - L) * 0.22, sy - (sy - apexY) * 0.58], [apexX, apexY]),
+  );
+  const right = left.map(([x, y]) => [w - x, y]).reverse();
+  const pts = [...left, ...right.slice(1)];
+  let d = `M${L} ${h} V${sy.toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1];
+    const [x1, y1] = pts[i];
+    const r = Math.hypot(x1 - x0, y1 - y0) * 0.56;
+    d += ` A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  return `${d} V${h}`;
+}
+
+export const ARCH_OUTER = cuspedArch(600, 860, 14, 330);
+export const ARCH_INNER = cuspedArch(600, 860, 34, 342);
+
 export function ArtDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f6dc9a" />
-          <stop offset=".45" stopColor="#d4a24c" />
-          <stop offset=".7" stopColor="#b8862f" />
-          <stop offset="1" stopColor="#7a4c12" />
+        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8a6220" />
+          <stop offset=".2" stopColor="#d9b15a" />
+          <stop offset=".34" stopColor="#fff1c1" />
+          <stop offset=".5" stopColor="#c9973e" />
+          <stop offset=".68" stopColor="#f3d68a" />
+          <stop offset=".85" stopColor="#a87a2a" />
+          <stop offset="1" stopColor="#e8c876" />
         </linearGradient>
-        <radialGradient id="pk" cx=".42" cy=".38" r=".75">
-          <stop offset="0" stopColor="#fff3f1" />
-          <stop offset=".55" stopColor="#f6c6c2" />
-          <stop offset="1" stopColor="#d98890" />
-        </radialGradient>
-        <radialGradient id="pk2" cx=".42" cy=".38" r=".75">
-          <stop offset="0" stopColor="#ffe9ea" />
-          <stop offset=".55" stopColor="#eea9ad" />
-          <stop offset="1" stopColor="#c66d79" />
-        </radialGradient>
-        <radialGradient id="iv" cx=".42" cy=".38" r=".75">
-          <stop offset="0" stopColor="#fffef8" />
-          <stop offset=".6" stopColor="#f9ecc9" />
-          <stop offset="1" stopColor="#ddc28c" />
-        </radialGradient>
-        <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
-          <stop offset=".55" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopColor="#6a1a2a" stopOpacity=".28" />
-        </linearGradient>
-        <g id="petal">
-          <path d="M0 2 C-28 -6 -36 -40 -6 -46 Q0 -42 6 -46 C36 -40 28 -6 0 2Z" />
-          <path
-            d="M0 2 C-28 -6 -36 -40 -6 -46 Q0 -42 6 -46 C36 -40 28 -6 0 2Z"
-            fill="url(#sh)"
-            stroke="#9c4a58"
-            strokeOpacity=".28"
-            strokeWidth=".8"
-          />
-        </g>
-        <symbol id="rose" viewBox="-50 -50 100 100">
-          {[0, 72, 144, 216, 288].map((r) => (
-            <use key={r} href="#petal" transform={`rotate(${r})`} />
+
+        {/* Mangal Kalash, gold line art */}
+        <symbol id="kalash" viewBox="0 0 200 250">
+          <g fill="none" stroke="url(#foil)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            {[-58, -34, -12, 12, 34, 58].map((a) => (
+              <path key={a} d="M100 96 C88 78 90 50 100 30 C110 50 112 78 100 96Z" transform={`rotate(${a} 100 96)`} />
+            ))}
+            <ellipse cx="100" cy="64" rx="24" ry="30" fill="#5c0a1a" />
+            <path d="M88 48 Q100 56 112 48 M86 62 Q100 72 114 62" strokeWidth="2" />
+            <path d="M100 34 C98 24 104 18 100 10" />
+            <ellipse cx="100" cy="98" rx="46" ry="9" fill="#5c0a1a" />
+            <path d="M72 104 H128 L122 122 H78Z" fill="#5c0a1a" />
+            <path d="M78 122 C34 140 32 218 100 230 C168 218 166 140 122 122Z" fill="#5c0a1a" />
+            <path d="M58 152 Q100 168 142 152" />
+            <path d="M54 172 Q100 188 146 172" strokeWidth="2" />
+            <path d="M88 196 L100 184 L112 196 L100 208Z" />
+            <circle cx="100" cy="196" r="3" fill="url(#foil)" />
+            <path d="M60 232 H140" />
+          </g>
+        </symbol>
+
+        {/* Lotus, the Jain symbol of purity */}
+        <symbol id="lotus" viewBox="0 0 160 90">
+          <g fill="none" stroke="url(#foil)" strokeWidth="2.4" strokeLinejoin="round">
+            <path d="M80 6 C96 26 96 56 80 80 C64 56 64 26 80 6Z" fill="#5c0a1a" />
+            <path d="M80 80 C70 54 52 36 30 30 C32 56 52 74 80 80Z" />
+            <path d="M80 80 C90 54 108 36 130 30 C128 56 108 74 80 80Z" />
+            <path d="M80 80 C56 70 30 66 6 72 C22 86 54 88 80 80Z" />
+            <path d="M80 80 C104 70 130 66 154 72 C138 86 106 88 80 80Z" />
+            <path d="M80 22 V66" strokeWidth="1.2" />
+          </g>
+        </symbol>
+
+        {/* Royal elephant with raised trunk, facing right */}
+        <symbol id="elephant" viewBox="0 0 210 160">
+          <g fill="url(#foil)">
+            <ellipse cx="88" cy="70" rx="64" ry="40" />
+            <circle cx="150" cy="56" r="32" />
+            <path d="M166 46 C188 40 200 22 194 6 C192 0 184 2 186 8 C190 22 180 34 164 36Z" />
+            <path d="M174 70 C182 92 178 116 168 128 C164 133 158 130 160 124 C170 106 170 88 162 76Z" />
+            <rect x="36" y="88" width="22" height="58" rx="8" />
+            <rect x="64" y="94" width="22" height="54" rx="8" />
+            <rect x="108" y="94" width="22" height="54" rx="8" />
+            <rect x="134" y="80" width="22" height="66" rx="8" />
+          </g>
+          <path d="M26 62 C14 70 12 88 18 100" stroke="url(#foil)" strokeWidth="4" fill="none" strokeLinecap="round" />
+          {/* saddle cloth (jhool) and details in maroon */}
+          <path d="M52 36 C70 30 110 30 126 38 L130 86 C110 96 70 96 50 86Z" fill="#5c0a1a" stroke="#f3d68a" strokeWidth="2" />
+          <path d="M56 46 H124 M54 78 H128" stroke="#d9b15a" strokeWidth="1.5" strokeDasharray="2 5" />
+          <circle cx="90" cy="62" r="9" fill="none" stroke="#f3d68a" strokeWidth="2" />
+          <circle cx="90" cy="62" r="3" fill="#f3d68a" />
+          {[58, 72, 86, 100, 114, 126].map((x) => (
+            <path key={x} d={`M${x} 90 l4 8 l4 -8`} fill="#d9b15a" />
           ))}
-          <g transform="scale(.74) rotate(36)">
-            {[0, 72, 144, 216, 288].map((r) => (
-              <use key={r} href="#petal" transform={`rotate(${r})`} />
-            ))}
-          </g>
-          <g transform="scale(.5) rotate(12)">
-            {[0, 90, 180, 270].map((r) => (
-              <use key={r} href="#petal" transform={`rotate(${r})`} />
-            ))}
-          </g>
-          <circle r="11" fill="#7a2a3a" opacity=".18" />
-          <path
-            d="M-7 3 C-9 -6 0 -10 6 -6 C10 -2 7 5 1 5 C-3 5 -4 1 -1 -1"
-            fill="none"
-            stroke="#8a3a4a"
-            strokeOpacity=".5"
-            strokeWidth="1.6"
-          />
+          <path d="M136 40 C126 50 126 70 140 80 C150 70 150 52 136 40Z" fill="#5c0a1a" opacity=".55" />
+          <circle cx="160" cy="48" r="3" fill="#5c0a1a" />
+          <path d="M150 30 L160 22 L170 30 L160 36Z" fill="#5c0a1a" stroke="#f3d68a" strokeWidth="1.5" />
+          <path d="M168 66 C180 70 188 66 192 60" stroke="#fffbe8" strokeWidth="4" fill="none" strokeLinecap="round" />
         </symbol>
-        <symbol id="leaf" viewBox="0 0 40 16">
-          <path d="M0 8 C10 -2 30 -2 40 8 C30 18 10 18 0 8Z" fill="#a3b896" />
-          <path d="M0 8 C10 -2 30 -2 40 8 C30 4 10 4 0 8Z" fill="#c2d3b4" />
-          <path d="M2 8 H36" stroke="#7d9670" strokeWidth=".9" />
+
+        {/* Temple bell (ghanti) */}
+        <symbol id="bell" viewBox="0 0 40 60">
+          <circle cx="20" cy="6" r="5" fill="none" stroke="url(#foil)" strokeWidth="2.5" />
+          <path d="M20 11 C10 12 8 24 7 40 L4 46 H36 L33 40 C32 24 30 12 20 11Z" fill="url(#foil)" />
+          <circle cx="20" cy="51" r="4.5" fill="url(#foil)" />
+          <path d="M9 38 H31" stroke="#5c0a1a" strokeWidth="1.5" />
         </symbol>
-        <symbol id="sprig" viewBox="0 0 100 100">
-          <path d="M5 95 C30 70 55 45 95 5" stroke="#8fa582" strokeWidth="1.6" fill="none" />
-          <g fill="#fffaf0" stroke="#e0cc9e" strokeWidth=".7">
-            {[
-              [30, 70, 3.5], [40, 58, 3], [52, 50, 3.6], [62, 36, 3], [74, 28, 3.4],
-              [86, 14, 3], [24, 62, 2.6], [46, 40, 2.6], [70, 18, 2.6], [60, 56, 2.6],
-            ].map(([cx, cy, r]) => (
-              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
-            ))}
-          </g>
-        </symbol>
-        <symbol id="bouquet" viewBox="0 0 300 300">
-          <use href="#sprig" x="150" y="40" width="130" height="130" />
-          <use href="#sprig" x="20" y="150" width="130" height="130" transform="rotate(70 85 215)" />
-          <use href="#leaf" x="160" y="60" width="90" height="36" transform="rotate(25 205 78)" />
-          <use href="#leaf" x="190" y="140" width="80" height="32" transform="rotate(5 230 156)" />
-          <use href="#leaf" x="30" y="180" width="90" height="36" transform="rotate(80 75 198)" />
-          <use href="#leaf" x="110" y="200" width="70" height="28" transform="rotate(55 145 214)" />
-          <use href="#leaf" x="0" y="80" width="60" height="24" transform="rotate(-20 30 92)" />
-          <use href="#rose" x="135" y="18" width="100" height="100" fill="url(#iv)" />
-          <use href="#rose" x="10" y="135" width="96" height="96" fill="url(#iv)" />
-          <use href="#rose" x="20" y="20" width="140" height="140" fill="url(#pk)" />
-          <use href="#rose" x="120" y="110" width="78" height="78" fill="url(#pk2)" />
-        </symbol>
+
         <symbol id="ringset" viewBox="0 0 120 80">
-          <g className="r r1">
-            <circle cx="47" cy="50" r="23" fill="none" stroke="url(#g)" strokeWidth="6.5" />
-          </g>
-          <g className="r r2">
-            <circle cx="73" cy="50" r="23" fill="none" stroke="url(#g)" strokeWidth="6.5" />
-            <path d="M69 13 L77 13 L81 19 L73 27 L65 19Z" fill="#fff" stroke="#c8963c" strokeWidth="1.4" />
-            <path d="M65 19 H81 M73 27 L69 19 L73 13 L77 19Z" fill="none" stroke="#cdb98e" strokeWidth=".7" />
-          </g>
+          <circle cx="47" cy="50" r="23" fill="none" stroke="url(#foil)" strokeWidth="5.5" />
+          <circle cx="73" cy="50" r="23" fill="none" stroke="url(#foil)" strokeWidth="5.5" />
+          <path d="M69 13 L77 13 L81 19 L73 27 L65 19Z" fill="#fff" stroke="#c9973e" strokeWidth="1.4" />
         </symbol>
-        <g id="mpt">
-          <path d="M0 -34 C10 -46 10 -54 0 -60 C-10 -54 -10 -46 0 -34Z" />
-          <path d="M0 -60 C14 -72 14 -84 0 -90 C-14 -84 -14 -72 0 -60Z" />
-          <circle cy="-95" r="1.6" />
-        </g>
-        <symbol id="mandala" viewBox="-100 -100 200 200">
-          <g fill="none" stroke="currentColor" strokeWidth=".5">
-            <circle r="98" />
-            <circle r="91" />
-            <circle r="62" />
-            <circle r="34" />
-            <circle r="16" />
-            {Array.from({ length: 16 }, (_, i) => (
-              <use key={i} href="#mpt" transform={`rotate(${i * 22.5})`} />
-            ))}
-            {Array.from({ length: 16 }, (_, i) => (
-              <use key={`b${i}`} href="#mpt" transform={`rotate(${i * 22.5 + 11.25}) scale(.55)`} />
-            ))}
-          </g>
-        </symbol>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#9c7631" />
-          <stop offset=".5" stopColor="#f6dd9f" />
-          <stop offset="1" stopColor="#9c7631" />
-        </linearGradient>
-        <symbol id="lantern" viewBox="-50 0 100 230">
-          <path d="M-12 0 H12 L18 18 H-18Z" fill="url(#g)" />
-          <path d="M-28 18 H28 C28 36 18 44 0 46 C-18 44 -28 36 -28 18Z" fill="url(#g)" />
-          <path d="M-32 46 H32 L38 170 H-38Z" fill="url(#g)" />
-          <path d="M-22 56 H22 L27 160 H-27Z" fill="#fff3c4" />
-          <path d="M-22 56 H22 L27 160 H-27Z" fill="url(#lglow)" />
-          <path d="M-7 56 V160 M7 56 V160 M-25 108 H25" stroke="#c8963c" strokeWidth="2" />
-          <path d="M-42 170 H42 L32 190 H-32Z" fill="url(#g)" />
-          <path d="M-18 190 H18 L0 218Z" fill="url(#g)" />
-          <circle cy="225" r="5" fill="url(#g)" />
-        </symbol>
-        <radialGradient id="lglow" cx=".5" cy=".5" r=".6">
-          <stop offset="0" stopColor="#fff9de" />
-          <stop offset="1" stopColor="#ffcf6b" stopOpacity=".6" />
-        </radialGradient>
+
         <symbol id="corner" viewBox="0 0 120 120">
-          <g fill="none" stroke="url(#g)" strokeWidth="1.6">
-            <path d="M4 116 V44 C4 22 22 4 44 4 H116" />
-            <path d="M14 116 V50 C14 30 30 14 50 14 H116" strokeWidth=".8" />
-            <path d="M44 4 C44 28 28 44 4 44" />
-            <circle cx="44" cy="44" r="5" fill="url(#g)" />
-            <path d="M56 44 C72 44 80 34 80 22 M44 56 C44 72 34 80 22 80" strokeWidth="1" />
+          <g fill="none" stroke="url(#foil)" strokeWidth="1.8">
+            <path d="M4 116 V40 C4 20 20 4 40 4 H116" />
+            <path d="M14 116 V46 C14 28 28 14 46 14 H116" strokeWidth=".9" />
+            <path d="M40 4 C40 26 26 40 4 40" />
+            <path d="M30 30 L40 20 L50 30 L40 40Z" fill="#5c0a1a" />
+            <path d="M58 30 C76 30 86 22 88 10 M30 58 C30 76 22 86 10 88" strokeWidth="1.1" />
           </g>
         </symbol>
       </defs>
@@ -155,34 +127,46 @@ export function ArtDefs() {
   );
 }
 
-export function Rings({ className }: { className?: string }) {
+export function Use({ id, className, viewBox }: { id: string; className?: string; viewBox: string }) {
   return (
-    <svg className={className} viewBox="0 0 120 80" aria-hidden="true">
-      <use href="#ringset" />
+    <svg className={className} viewBox={viewBox} aria-hidden="true">
+      <use href={`#${id}`} />
     </svg>
   );
 }
 
-export function Bouquet({ className }: { className?: string }) {
+export const Rings = ({ className }: { className?: string }) => <Use id="ringset" viewBox="0 0 120 80" className={className} />;
+export const Corner = ({ className }: { className?: string }) => <Use id="corner" viewBox="0 0 120 120" className={className} />;
+export const Kalash = ({ className }: { className?: string }) => <Use id="kalash" viewBox="0 0 200 250" className={className} />;
+export const Lotus = ({ className }: { className?: string }) => <Use id="lotus" viewBox="0 0 160 90" className={className} />;
+export const Elephant = ({ className }: { className?: string }) => <Use id="elephant" viewBox="0 0 210 160" className={className} />;
+
+const BELL_LEN = [26, 46, 66, 46, 86, 46, 66, 46, 26];
+
+/** A row of gold temple bells hanging from a gold band. */
+export function Bells({ count = 9 }: { count?: number }) {
   return (
-    <svg className={className} viewBox="0 0 300 300" aria-hidden="true">
-      <use href="#bouquet" />
-    </svg>
+    <div className="bells" aria-hidden="true">
+      <div className="bells-band" />
+      <div className="bells-row">
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} className="bell" style={{ ["--len" as string]: `${BELL_LEN[i % 9]}px`, animationDelay: `${-(i % 5) * 0.5}s` }}>
+            <i />
+            <svg viewBox="0 0 40 60"><use href="#bell" /></svg>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
-export function Mandala({ className }: { className?: string }) {
+/** A thin gold divider with a small lotus in the middle. */
+export function Divider({ className = "" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="-100 -100 200 200" aria-hidden="true">
-      <use href="#mandala" />
-    </svg>
-  );
-}
-
-export function Corner({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 120 120" aria-hidden="true">
-      <use href="#corner" />
-    </svg>
+    <div className={`divider ${className}`} aria-hidden="true">
+      <i />
+      <Lotus className="divider-lotus" />
+      <i />
+    </div>
   );
 }
