@@ -25,4 +25,4 @@ All event details live in `app/event.ts`. The animated card is in `app/component
 ## Deploy
 
 Every push to `main` builds a static export and publishes it to GitHub Pages
-(`.github/workflows/deploy-pages.yml`), at https://lavesh-jinal.github.io/engagement-invite/
+(`.github/workflows/deploy-pages.yml`), at https://lavesh-engage-jinal.github.io/

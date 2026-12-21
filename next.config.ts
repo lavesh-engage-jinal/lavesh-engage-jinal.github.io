@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages serves this site from /engagement-invite, so the build sets
-// NEXT_PUBLIC_BASE_PATH=/engagement-invite. Locally it stays empty.
+// The site is served from the root of https://lavesh-engage-jinal.github.io/.
+// Set NEXT_PUBLIC_BASE_PATH only if it is ever moved under a sub-path.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
